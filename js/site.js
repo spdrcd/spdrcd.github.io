@@ -3,6 +3,65 @@
  * No dependencies. Progressive enhancement: without JS the gallery still renders,
  * it just isn't expandable.
  */
+
+/* Site-wide polish: sticky-nav shadow, active section, reveal-on-scroll,
+   and a copyright year that does not need an annual edit. */
+(function () {
+    "use strict";
+
+    var year = document.getElementById("copyright-year");
+    if (year) year.textContent = String(new Date().getFullYear());
+
+    var nav = document.querySelector(".site-nav");
+    if (nav) {
+        var onScroll = function () {
+            nav.classList.toggle("is-scrolled", window.scrollY > 12);
+        };
+        onScroll();
+        window.addEventListener("scroll", onScroll, { passive: true });
+    }
+
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var revealItems = Array.prototype.slice.call(
+        document.querySelectorAll(".section-title, .resume-item, .side-photo, #gallery figure, .music-card")
+    );
+    if (!reduceMotion && "IntersectionObserver" in window) {
+        revealItems.forEach(function (item) { item.classList.add("reveal"); });
+        var revealObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+        revealItems.forEach(function (item) { revealObserver.observe(item); });
+    }
+
+    var links = Array.prototype.slice.call(
+        document.querySelectorAll('.site-nav .nav-links a[href^="#"]')
+    );
+    var sections = links.map(function (link) {
+        return document.querySelector(link.getAttribute("href"));
+    }).filter(Boolean);
+    if ("IntersectionObserver" in window && sections.length) {
+        var setActive = function (id) {
+            links.forEach(function (link) {
+                var active = link.getAttribute("href") === "#" + id;
+                link.classList.toggle("is-active", active);
+                if (active) link.setAttribute("aria-current", "true");
+                else link.removeAttribute("aria-current");
+            });
+        };
+        var sectionObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) setActive(entry.target.id);
+            });
+        }, { rootMargin: "-38% 0px -52% 0px", threshold: 0 });
+        sections.forEach(function (section) { sectionObserver.observe(section); });
+    }
+})();
+
 (function () {
     "use strict";
 

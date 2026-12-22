@@ -15,6 +15,7 @@ A single-page site covering:
 - **Community & Leadership** — Houston Nihongo Kai, Code4YALL, TJCC Houston
 - **Beyond Work** — the non-engineering half
 - **Through the Lens** — travel photography
+- **Seattle Trip** — a public-safe itinerary page at `/seattle-trip/` with a miniature route map
 
 ## Stack
 
@@ -31,13 +32,14 @@ Static HTML, no build step.
 
 ```
 .
-├── index.html      # the whole page
+├── index.html      # homepage
+├── seattle-trip/   # public-safe Seattle & Vancouver itinerary page
 ├── CNAME           # custom domain for GitHub Pages
 ├── assets/
 │   ├── photos/     # gallery images (1200px, ~150KB each)
 │   └── vendor/     # boxicons, bootstrap-icons
 ├── css/            # styles.css (Bootstrap + theme overrides)
-└── js/             # scripts.js
+└── js/             # scripts.js + site.js enhancements/lightbox
 ```
 
 ## Running it locally

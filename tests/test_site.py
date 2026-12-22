@@ -291,5 +291,53 @@ class TestLightbox(SiteTestCase):
                 self.assertIn(key, src, "lightbox should support keyboard navigation")
 
 
+class TestSeattleTripPage(unittest.TestCase):
+    """The trip page is public, so keep it useful but deliberately sanitized."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.dir = ROOT / "seattle-trip"
+        cls.index = cls.dir / "index.html"
+        if not cls.index.is_file():
+            raise unittest.SkipTest("seattle-trip/index.html not present")
+        cls.html = cls.index.read_text(encoding="utf-8")
+        cls.page = Page()
+        cls.page.feed(cls.html)
+
+    def test_structure_and_local_assets(self):
+        self.assertEqual(len(self.page.of("h1")), 1)
+        self.assertTrue(any(
+            m.get("name", "").lower() == "robots"
+            and "noindex" in m.get("content", "").lower()
+            for m in self.page.of("meta")
+        ), "trip page should stay out of search indexes")
+        for ref in self.page.local_refs():
+            target = (self.dir / ref).resolve()
+            self.assertTrue(target.exists(), f"seattle-trip page points at missing file: {ref}")
+
+    def test_anchors_have_targets(self):
+        hrefs = {
+            a["href"] for a in self.page.of("a")
+            if a.get("href", "").startswith("#") and a["href"] != "#"
+        }
+        dangling = sorted(h for h in hrefs if h[1:] not in self.page.ids)
+        self.assertFalse(dangling, f"trip page anchor links with no matching id: {dangling}")
+
+    def test_public_page_omits_private_booking_details(self):
+        lowered = self.html.lower()
+        for term in (
+            "confirmation",
+            "fairfield",
+            "budget compact",
+            "friend's place",
+            "friend’s place",
+            "passport",
+            "insurance card",
+            "checklist",
+        ):
+            with self.subTest(term=term):
+                self.assertNotIn(term, lowered)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
