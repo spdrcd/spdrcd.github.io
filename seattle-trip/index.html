@@ -43,67 +43,95 @@
       <figure class="route-card" id="route">
         <figcaption>
           <span>Miniature route map</span>
-          <small>Schematic — not to scale</small>
+          <small>Color-coded by date · schematic</small>
         </figcaption>
-        <svg class="route-map" viewBox="0 0 760 560" role="img" aria-labelledby="map-title map-desc">
-          <title id="map-title">Schematic route map for the Seattle and Vancouver trip</title>
-          <desc id="map-desc">Vancouver and Capilano at the top, Fairhaven and Chuckanut Drive below, Seattle and SeaTac near the bottom, Issaquah to the east, and Snoqualmie Falls further east. Dashed lines show flights and optional Dec 29 swaps.</desc>
+        <svg class="route-map" viewBox="0 0 760 600" role="img" aria-labelledby="map-title map-desc">
+          <title id="map-title">Date color-coded schematic route map for the Seattle and Vancouver trip</title>
+          <desc id="map-desc">Each driving leg is colored by date: Dec 25 arrival to Issaquah, Dec 26 and 31 Seattle, Dec 27 north to Vancouver, Dec 28 Vancouver local loop, Dec 29 scenic return through Fairhaven and Chuckanut Drive, Dec 30 Snoqualmie Falls, and Jan 1 departure. Gray dashed lines are optional Dec 29 swaps.</desc>
           <defs>
-            <linearGradient id="routeGradient" x1="0" x2="1">
-              <stop offset="0" stop-color="#2563eb" />
-              <stop offset="1" stop-color="#0891b2" />
-            </linearGradient>
-            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M0 0L10 5L0 10z" fill="context-stroke" />
-            </marker>
+            <marker id="arrow-violet" viewBox="0 0 10 10" refX="7" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7c3aed"/></marker>
+            <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker>
+            <marker id="arrow-emerald" viewBox="0 0 10 10" refX="7" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker>
+            <marker id="arrow-amber" viewBox="0 0 10 10" refX="7" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d97706"/></marker>
+            <marker id="arrow-rose" viewBox="0 0 10 10" refX="7" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e11d48"/></marker>
+            <marker id="arrow-cyan" viewBox="0 0 10 10" refX="7" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0891b2"/></marker>
+            <marker id="arrow-purple" viewBox="0 0 10 10" refX="7" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9333ea"/></marker>
           </defs>
 
-          <path class="water" d="M0 0h300c-32 72-72 104-104 154-42 66-28 116-62 176-30 54-76 82-134 112v118h760V0z" />
-          <path class="land" d="M300 0h460v560H0V442c58-30 104-58 134-112 34-60 20-110 62-176 32-50 72-82 104-154z" />
+          <path class="water" d="M0 0h300c-32 72-72 104-104 154-42 66-28 116-62 176-30 54-76 82-134 112v158h760V0z" />
+          <path class="land" d="M300 0h460v600H0V442c58-30 104-58 134-112 34-60 20-110 62-176 32-50 72-82 104-154z" />
           <path class="coast" d="M300 0c-32 72-72 104-104 154-42 66-28 116-62 176-30 54-76 82-134 112" />
+          <path class="border-line" d="M190 178 H740" />
+          <text class="region-label" x="716" y="164" text-anchor="end">CANADA</text>
+          <text class="region-label" x="716" y="202" text-anchor="end">WASHINGTON</text>
+
+          <g class="route-casing" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M326 470 C382 460 438 448 478 438" />
+            <path d="M478 438 L326 424" />
+            <path d="M478 438 C438 348 402 248 382 132" />
+            <path d="M382 126 C410 82 442 62 470 66 C492 70 486 104 438 126 C416 136 396 136 382 126" />
+            <path d="M382 132 C366 176 350 204 338 232 C358 272 388 308 420 340 C446 372 464 404 478 438" />
+            <path d="M478 438 L612 420" />
+            <path d="M478 450 C430 478 374 484 330 478" />
+          </g>
 
           <g class="route-lines" fill="none" stroke-linecap="round" stroke-linejoin="round">
-            <path class="route-main" d="M478 438 C430 350 392 250 374 128" />
-            <path class="route-main" d="M374 128 C360 174 348 202 338 232 C356 270 386 306 420 340 C446 372 464 404 478 438" />
-            <path class="route-main" d="M478 438 L326 424" />
-            <path class="route-main" d="M478 438 L612 420" />
-            <path class="route-main" d="M326 470 C380 462 438 450 478 438" />
-            <path class="route-option" d="M338 232 C300 252 268 268 238 282 C300 330 392 390 478 438" />
-            <path class="route-option" d="M420 340 C386 356 356 374 338 394 C386 414 438 428 478 438" />
-            <path class="route-flight" d="M326 470 C470 520 610 500 672 420" />
+            <path class="leg leg-25" marker-end="url(#arrow-violet)" d="M326 470 C382 460 438 448 478 438" />
+            <path class="leg leg-26" marker-start="url(#arrow-blue)" marker-end="url(#arrow-blue)" d="M478 438 L326 424" />
+            <path class="leg leg-27" marker-end="url(#arrow-emerald)" d="M478 438 C438 348 402 248 382 132" />
+            <path class="leg leg-28" marker-end="url(#arrow-amber)" d="M382 126 C410 82 442 62 470 66 C492 70 486 104 438 126 C416 136 396 136 382 126" />
+            <path class="leg leg-29" marker-end="url(#arrow-rose)" d="M382 132 C366 176 350 204 338 232 C358 272 388 308 420 340 C446 372 464 404 478 438" />
+            <path class="leg leg-30" marker-start="url(#arrow-cyan)" marker-end="url(#arrow-cyan)" d="M478 438 L612 420" />
+            <path class="leg leg-jan1" marker-end="url(#arrow-purple)" d="M478 450 C430 478 374 484 330 478" />
+            <path class="route-option" d="M338 232 C300 252 268 268 238 282 C306 332 398 392 478 438" />
+            <path class="route-option" d="M420 340 C384 350 344 360 316 374 C374 408 432 428 478 438" />
+            <path class="route-flight" d="M330 486 C452 548 596 548 672 512" />
+          </g>
+
+          <g class="date-chips" aria-hidden="true">
+            <g transform="translate(408 454)"><rect class="chip chip-25" x="-31" y="-15" width="62" height="30" rx="15"/><text y="5" text-anchor="middle">Dec 25</text></g>
+            <g transform="translate(402 402)"><rect class="chip chip-26" x="-43" y="-15" width="86" height="30" rx="15"/><text y="5" text-anchor="middle">Dec 26 + 31</text></g>
+            <g transform="translate(462 268)"><rect class="chip chip-27" x="-31" y="-15" width="62" height="30" rx="15"/><text y="5" text-anchor="middle">Dec 27</text></g>
+            <g transform="translate(474 104)"><rect class="chip chip-28" x="-31" y="-15" width="62" height="30" rx="15"/><text y="5" text-anchor="middle">Dec 28</text></g>
+            <g transform="translate(356 318)"><rect class="chip chip-29" x="-31" y="-15" width="62" height="30" rx="15"/><text y="5" text-anchor="middle">Dec 29</text></g>
+            <g transform="translate(545 458)"><rect class="chip chip-30" x="-31" y="-15" width="62" height="30" rx="15"/><text y="5" text-anchor="middle">Dec 30</text></g>
+            <g transform="translate(560 548)"><rect class="chip chip-jan1" x="-42" y="-15" width="84" height="30" rx="15"/><text y="5" text-anchor="middle">Jan 1 flight</text></g>
           </g>
 
           <g class="pins">
-            <g transform="translate(404 62)"><circle r="8"/><text x="16" y="4">Capilano</text></g>
-            <g transform="translate(374 128)"><circle class="base" r="10"/><text x="-18" y="4" text-anchor="end">Vancouver</text><text class="sub" x="-18" y="22" text-anchor="end">Dec 27–29</text></g>
-            <g transform="translate(338 232)"><circle r="7"/><text x="-16" y="4" text-anchor="end">Fairhaven</text></g>
-            <g transform="translate(420 340)"><circle r="7"/><text x="16" y="4">Chuckanut Dr.</text></g>
+            <g transform="translate(470 66)"><circle class="pin-28" r="8"/><text x="16" y="4">Capilano</text></g>
+            <g transform="translate(382 128)"><circle class="base" r="10"/><text x="-18" y="4" text-anchor="end">Vancouver</text><text class="sub" x="-18" y="22" text-anchor="end">Dec 27–29</text></g>
+            <g transform="translate(338 232)"><circle class="pin-29" r="7"/><text x="-16" y="4" text-anchor="end">Fairhaven</text></g>
+            <g transform="translate(420 340)"><circle class="pin-29" r="7"/><text x="16" y="4">Chuckanut Dr.</text></g>
             <g transform="translate(238 282)"><circle class="option" r="7"/><text x="-14" y="4" text-anchor="end">Deception Pass</text><text class="sub" x="-14" y="21" text-anchor="end">optional swap</text></g>
-            <g transform="translate(338 394)"><circle class="option" r="7"/><text x="-14" y="4" text-anchor="end">Boeing Future of Flight</text><text class="sub" x="-14" y="21" text-anchor="end">optional swap</text></g>
-            <g transform="translate(326 424)"><circle r="8"/><text x="-16" y="4" text-anchor="end">Seattle</text></g>
-            <g transform="translate(326 470)"><circle r="7"/><text x="-16" y="4" text-anchor="end">SeaTac / SEA</text></g>
-            <g transform="translate(478 438)"><circle class="base" r="10"/><text x="18" y="4">Issaquah</text><text class="sub" x="18" y="22">base</text></g>
-            <g transform="translate(612 420)"><circle r="8"/><text x="0" y="-16" text-anchor="middle">Snoqualmie Falls</text></g>
-            <g transform="translate(672 420)"><circle class="flight" r="7"/><text x="0" y="28" text-anchor="middle">Houston / IAH</text></g>
+            <g transform="translate(316 374)"><circle class="option" r="7"/><text x="-14" y="4" text-anchor="end">Boeing Future of Flight</text><text class="sub" x="-14" y="21" text-anchor="end">optional swap</text></g>
+            <g transform="translate(326 424)"><circle class="pin-26" r="8"/><text x="-16" y="4" text-anchor="end">Seattle</text></g>
+            <g transform="translate(326 474)"><circle class="pin-25" r="7"/><text x="-16" y="4" text-anchor="end">SeaTac / SEA</text></g>
+            <g transform="translate(478 438)"><circle class="base" r="10"/><text x="18" y="54">Issaquah</text><text class="sub" x="18" y="72">base</text></g>
+            <g transform="translate(612 420)"><circle class="pin-30" r="8"/><text x="0" y="-16" text-anchor="middle">Snoqualmie Falls</text></g>
           </g>
 
-          <g class="date-labels">
-            <text x="398" y="286">Dec 27 north</text>
-            <text x="438" y="292">Dec 29 scenic return</text>
-            <text x="374" y="414">Dec 26 + 31</text>
-            <text x="522" y="414">Dec 30</text>
-            <text x="500" y="508">Flights Dec 25 + Jan 1</text>
+          <g class="houston-inset" transform="translate(604 486)">
+            <rect width="132" height="62" rx="16" />
+            <circle class="flight" cx="24" cy="31" r="7" />
+            <text x="42" y="28">Houston</text>
+            <text class="sub" x="42" y="46">IAH inset</text>
           </g>
 
-          <g class="north" transform="translate(706 58)">
+          <g class="north" transform="translate(714 54)">
             <path d="M0 -24 L9 10 L0 3 L-9 10 Z" />
             <text y="30" text-anchor="middle">N</text>
           </g>
         </svg>
-        <div class="legend" aria-label="Map legend">
-          <span><i class="line solid"></i>Main route</span>
-          <span><i class="line dashed"></i>Flight / optional swap</span>
-          <span><i class="dot"></i>Overnight base</span>
+        <div class="legend date-legend" aria-label="Route map legend by date">
+          <span><i class="line line-25"></i><strong>Dec 25</strong> arrive</span>
+          <span><i class="line line-26"></i><strong>Dec 26 + 31</strong> Seattle</span>
+          <span><i class="line line-27"></i><strong>Dec 27</strong> north</span>
+          <span><i class="line line-28"></i><strong>Dec 28</strong> Vancouver local</span>
+          <span><i class="line line-29"></i><strong>Dec 29</strong> scenic return</span>
+          <span><i class="line line-30"></i><strong>Dec 30</strong> Snoqualmie</span>
+          <span><i class="line line-jan1"></i><strong>Jan 1</strong> depart</span>
+          <span><i class="line dashed"></i>Optional swap</span>
         </div>
       </figure>
     </section>

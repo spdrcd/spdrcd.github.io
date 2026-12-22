@@ -180,44 +180,71 @@ h1 {
 .route-map .water { fill: #cfeaf3; }
 .route-map .land { fill: #eef4ea; }
 .route-map .coast { fill: none; stroke: #9fc9d8; stroke-width: 3; }
-.route-map .route-main { stroke: url(#routeGradient); stroke-width: 6; }
-.route-map .route-option { stroke: #dc2626; stroke-width: 4; stroke-dasharray: 9 9; opacity: .82; }
-.route-map .route-flight { stroke: #7c3aed; stroke-width: 4; stroke-dasharray: 3 10; opacity: .85; }
-.route-map .pins circle {
-  fill: #fff;
-  stroke: var(--accent);
-  stroke-width: 4;
-}
+.route-map .border-line { stroke: #94a3b8; stroke-width: 2; stroke-dasharray: 7 8; opacity: .75; }
+.route-map .region-label { fill: #64748b; font-size: 12px; font-weight: 850; letter-spacing: .14em; stroke: none; }
+.route-map .route-casing path { stroke: rgba(255,255,255,.82); stroke-width: 12; }
+.route-map .leg { stroke-width: 7; }
+.route-map .leg-25 { stroke: #7c3aed; }
+.route-map .leg-26 { stroke: #2563eb; }
+.route-map .leg-27 { stroke: #059669; }
+.route-map .leg-28 { stroke: #d97706; }
+.route-map .leg-29 { stroke: #e11d48; }
+.route-map .leg-30 { stroke: #0891b2; }
+.route-map .leg-jan1 { stroke: #9333ea; stroke-dasharray: 2 11; }
+.route-map .route-option { stroke: #64748b; stroke-width: 3.5; stroke-dasharray: 8 9; opacity: .78; }
+.route-map .route-flight { stroke: #9333ea; stroke-width: 4; stroke-dasharray: 3 10; opacity: .9; }
+.route-map .pins circle { fill: #fff; stroke: var(--accent); stroke-width: 4; }
 .route-map .pins circle.base { fill: #f59e0b; stroke: #fff; stroke-width: 4; }
-.route-map .pins circle.option { stroke: #dc2626; }
-.route-map .pins circle.flight { stroke: #7c3aed; }
+.route-map .pins circle.pin-25 { stroke: #7c3aed; }
+.route-map .pins circle.pin-26 { stroke: #2563eb; }
+.route-map .pins circle.pin-28 { stroke: #d97706; }
+.route-map .pins circle.pin-29 { stroke: #e11d48; }
+.route-map .pins circle.pin-30 { stroke: #0891b2; }
+.route-map .pins circle.option { stroke: #64748b; }
+.route-map .houston-inset rect { fill: rgba(255,255,255,.88); stroke: #c4b5fd; stroke-width: 2; }
+.route-map .houston-inset circle { fill: #fff; stroke: #9333ea; stroke-width: 4; }
 .route-map text {
   fill: var(--text);
   font-size: 17px;
-  font-weight: 720;
+  font-weight: 730;
   paint-order: stroke;
-  stroke: rgba(255, 255, 255, .88);
+  stroke: rgba(255, 255, 255, .92);
   stroke-width: 4px;
   stroke-linejoin: round;
 }
 .route-map .sub { fill: var(--muted); font-size: 13px; font-weight: 650; }
-.route-map .date-labels text { fill: #31516f; font-size: 13px; font-weight: 800; }
+.route-map .date-chips text { fill: #fff; font-size: 14px; font-weight: 850; stroke: none; }
+.route-map .chip { stroke: #fff; stroke-width: 3; filter: drop-shadow(0 3px 5px rgba(15,35,61,.18)); }
+.route-map .chip-25 { fill: #7c3aed; }
+.route-map .chip-26 { fill: #2563eb; }
+.route-map .chip-27 { fill: #059669; }
+.route-map .chip-28 { fill: #d97706; }
+.route-map .chip-29 { fill: #e11d48; }
+.route-map .chip-30 { fill: #0891b2; }
+.route-map .chip-jan1 { fill: #9333ea; }
 .route-map .north path { fill: var(--text); }
 .route-map .north text { font-size: 15px; }
 .legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .65rem 1.1rem;
-  padding: .85rem 1.2rem 1.1rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem .9rem;
+  padding: .9rem 1.2rem 1.1rem;
   border-top: 1px solid var(--border);
   color: var(--muted);
-  font-size: .86rem;
+  font-size: .84rem;
   font-weight: 650;
 }
-.legend span { display: inline-flex; align-items: center; gap: .45rem; }
-.legend .line { width: 30px; border-top: 4px solid var(--accent); border-radius: 999px; }
-.legend .line.dashed { border-top-style: dashed; border-top-color: #dc2626; }
-.legend .dot { width: 13px; height: 13px; border: 3px solid #fff; border-radius: 50%; background: #f59e0b; box-shadow: 0 0 0 1px var(--border); }
+.legend span { display: inline-flex; align-items: center; gap: .45rem; min-width: 0; }
+.legend strong { color: var(--text); white-space: nowrap; }
+.legend .line { flex: 0 0 28px; width: 28px; border-top: 5px solid var(--accent); border-radius: 999px; }
+.legend .line-25 { border-top-color: #7c3aed; }
+.legend .line-26 { border-top-color: #2563eb; }
+.legend .line-27 { border-top-color: #059669; }
+.legend .line-28 { border-top-color: #d97706; }
+.legend .line-29 { border-top-color: #e11d48; }
+.legend .line-30 { border-top-color: #0891b2; }
+.legend .line-jan1 { border-top-color: #9333ea; border-top-style: dotted; }
+.legend .line.dashed { border-top-width: 4px; border-top-style: dashed; border-top-color: #64748b; }
 
 .route-strip {
   margin: 1rem 0 0;
@@ -236,6 +263,7 @@ h1 {
   list-style: none;
 }
 .route-strip li {
+  border-top: 5px solid var(--accent);
   padding: .8rem .9rem;
   border-radius: 15px;
   background: var(--surface-alt);
@@ -361,7 +389,9 @@ footer a { font-weight: 720; text-decoration: none; }
   .trip-facts, .route-strip ol, .day-grid, .notes { grid-template-columns: 1fr; }
   .route-card figcaption { align-items: flex-start; flex-direction: column; gap: .1rem; }
   .route-map text { font-size: 19px; }
-  .route-map .sub, .route-map .date-labels text { font-size: 15px; }
+  .route-map .sub { font-size: 15px; }
+  .legend { grid-template-columns: 1fr 1fr; padding-inline: .9rem; font-size: .78rem; }
+  .legend .line { flex-basis: 20px; width: 20px; }
   .notes { border-radius: 22px; }
 }
 
@@ -384,7 +414,8 @@ footer a { font-weight: 720; text-decoration: none; }
   .route-map .land { fill: #16283a; }
   .route-map .coast { stroke: #2b647d; }
   .route-map text { stroke: rgba(11, 18, 32, .9); }
-  .route-map .date-labels text { fill: #a9c6e2; }
+  .route-map .route-casing path { stroke: rgba(11,18,32,.72); }
+  .route-map .houston-inset rect { fill: rgba(18,28,45,.92); stroke: #6d28d9; }
   .button:hover { border-color: #3b587d; }
 }
 
@@ -400,3 +431,18 @@ footer a { font-weight: 720; text-decoration: none; }
   .hero, .day-grid, .route-strip ol { grid-template-columns: 1fr 1fr; }
   .day-card, .route-card, .route-strip { box-shadow: none; break-inside: avoid; }
 }
+
+
+/* Date colors carry from the map into the strip and day cards. */
+.route-strip li:nth-child(1), .day-card:nth-child(1) { --day-color: #7c3aed; }
+.route-strip li:nth-child(2), .day-card:nth-child(2) { --day-color: #2563eb; }
+.route-strip li:nth-child(3), .day-card:nth-child(3) { --day-color: #059669; }
+.route-strip li:nth-child(4), .day-card:nth-child(4) { --day-color: #d97706; }
+.route-strip li:nth-child(5), .day-card:nth-child(5) { --day-color: #e11d48; }
+.route-strip li:nth-child(6), .day-card:nth-child(6) { --day-color: #0891b2; }
+.route-strip li:nth-child(7), .day-card:nth-child(7) { --day-color: #4f46e5; }
+.route-strip li:nth-child(8), .day-card:nth-child(8) { --day-color: #9333ea; }
+.route-strip li { border-top-color: var(--day-color); }
+.route-strip span { color: var(--day-color); }
+.day-card::before { background: var(--day-color); opacity: 1; }
+.day-date { color: var(--day-color); }
