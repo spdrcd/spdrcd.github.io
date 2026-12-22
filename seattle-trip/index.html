@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="A public-safe Seattle and Vancouver trip itinerary for December 25, 2026 to January 1, 2027, with a miniature route map and day-by-day plan." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#10243e" />
+  <title>Seattle &amp; Vancouver Trip · Dec 25–Jan 1</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="seattle-trip.css" />
+</head>
+<body>
+  <a class="skip-link" href="#plan">Skip to itinerary</a>
+
+  <header class="topbar">
+    <a class="brand" href="../">Chieh “Jacky” Chen</a>
+    <nav aria-label="Trip page">
+      <a href="#route">Route</a>
+      <a href="#plan">Day by day</a>
+      <a href="#notes">Notes</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Dec 25, 2026 – Jan 1, 2027 · Pacific Northwest</p>
+        <h1 id="page-title">Seattle &amp; Vancouver, one winter loop.</h1>
+        <p class="lede">A draft route through Seattle, Issaquah, Vancouver, Fairhaven, Chuckanut Drive, and Snoqualmie Falls — built for short daylight, good food, city lights, and flexible rainy-day swaps.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#route">See the route</a>
+          <a class="button" href="#plan">Jump to the days</a>
+        </div>
+        <ul class="trip-facts" aria-label="Trip summary">
+          <li><strong>8 days</strong><span>Dec 25–Jan 1</span></li>
+          <li><strong>2 bases</strong><span>Issaquah + Vancouver</span></li>
+          <li><strong>1 border</strong><span>Seattle ⇄ Vancouver</span></li>
+          <li><strong>Sunset ~4:25pm</strong><span>Views before dark</span></li>
+        </ul>
+      </div>
+
+      <figure class="route-card" id="route">
+        <figcaption>
+          <span>Miniature route map</span>
+          <small>Schematic — not to scale</small>
+        </figcaption>
+        <svg class="route-map" viewBox="0 0 760 560" role="img" aria-labelledby="map-title map-desc">
+          <title id="map-title">Schematic route map for the Seattle and Vancouver trip</title>
+          <desc id="map-desc">Vancouver and Capilano at the top, Fairhaven and Chuckanut Drive below, Seattle and SeaTac near the bottom, Issaquah to the east, and Snoqualmie Falls further east. Dashed lines show flights and optional Dec 29 swaps.</desc>
+          <defs>
+            <linearGradient id="routeGradient" x1="0" x2="1">
+              <stop offset="0" stop-color="#2563eb" />
+              <stop offset="1" stop-color="#0891b2" />
+            </linearGradient>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 0L10 5L0 10z" fill="context-stroke" />
+            </marker>
+          </defs>
+
+          <path class="water" d="M0 0h300c-32 72-72 104-104 154-42 66-28 116-62 176-30 54-76 82-134 112v118h760V0z" />
+          <path class="land" d="M300 0h460v560H0V442c58-30 104-58 134-112 34-60 20-110 62-176 32-50 72-82 104-154z" />
+          <path class="coast" d="M300 0c-32 72-72 104-104 154-42 66-28 116-62 176-30 54-76 82-134 112" />
+
+          <g class="route-lines" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path class="route-main" d="M478 438 C430 350 392 250 374 128" />
+            <path class="route-main" d="M374 128 C360 174 348 202 338 232 C356 270 386 306 420 340 C446 372 464 404 478 438" />
+            <path class="route-main" d="M478 438 L326 424" />
+            <path class="route-main" d="M478 438 L612 420" />
+            <path class="route-main" d="M326 470 C380 462 438 450 478 438" />
+            <path class="route-option" d="M338 232 C300 252 268 268 238 282 C300 330 392 390 478 438" />
+            <path class="route-option" d="M420 340 C386 356 356 374 338 394 C386 414 438 428 478 438" />
+            <path class="route-flight" d="M326 470 C470 520 610 500 672 420" />
+          </g>
+
+          <g class="pins">
+            <g transform="translate(404 62)"><circle r="8"/><text x="16" y="4">Capilano</text></g>
+            <g transform="translate(374 128)"><circle class="base" r="10"/><text x="-18" y="4" text-anchor="end">Vancouver</text><text class="sub" x="-18" y="22" text-anchor="end">Dec 27–29</text></g>
+            <g transform="translate(338 232)"><circle r="7"/><text x="-16" y="4" text-anchor="end">Fairhaven</text></g>
+            <g transform="translate(420 340)"><circle r="7"/><text x="16" y="4">Chuckanut Dr.</text></g>
+            <g transform="translate(238 282)"><circle class="option" r="7"/><text x="-14" y="4" text-anchor="end">Deception Pass</text><text class="sub" x="-14" y="21" text-anchor="end">optional swap</text></g>
+            <g transform="translate(338 394)"><circle class="option" r="7"/><text x="-14" y="4" text-anchor="end">Boeing Future of Flight</text><text class="sub" x="-14" y="21" text-anchor="end">optional swap</text></g>
+            <g transform="translate(326 424)"><circle r="8"/><text x="-16" y="4" text-anchor="end">Seattle</text></g>
+            <g transform="translate(326 470)"><circle r="7"/><text x="-16" y="4" text-anchor="end">SeaTac / SEA</text></g>
+            <g transform="translate(478 438)"><circle class="base" r="10"/><text x="18" y="4">Issaquah</text><text class="sub" x="18" y="22">base</text></g>
+            <g transform="translate(612 420)"><circle r="8"/><text x="0" y="-16" text-anchor="middle">Snoqualmie Falls</text></g>
+            <g transform="translate(672 420)"><circle class="flight" r="7"/><text x="0" y="28" text-anchor="middle">Houston / IAH</text></g>
+          </g>
+
+          <g class="date-labels">
+            <text x="398" y="286">Dec 27 north</text>
+            <text x="438" y="292">Dec 29 scenic return</text>
+            <text x="374" y="414">Dec 26 + 31</text>
+            <text x="522" y="414">Dec 30</text>
+            <text x="500" y="508">Flights Dec 25 + Jan 1</text>
+          </g>
+
+          <g class="north" transform="translate(706 58)">
+            <path d="M0 -24 L9 10 L0 3 L-9 10 Z" />
+            <text y="30" text-anchor="middle">N</text>
+          </g>
+        </svg>
+        <div class="legend" aria-label="Map legend">
+          <span><i class="line solid"></i>Main route</span>
+          <span><i class="line dashed"></i>Flight / optional swap</span>
+          <span><i class="dot"></i>Overnight base</span>
+        </div>
+      </figure>
+    </section>
+
+    <section class="route-strip" aria-label="Route at a glance">
+      <ol>
+        <li><span>Dec 25</span>Houston → Seattle → Issaquah</li>
+        <li><span>Dec 26</span>Issaquah ⇄ Seattle</li>
+        <li><span>Dec 27</span>Issaquah → Vancouver</li>
+        <li><span>Dec 28</span>Vancouver local day</li>
+        <li><span>Dec 29</span>Vancouver → Fairhaven → Chuckanut → Issaquah</li>
+        <li><span>Dec 30</span>Issaquah ⇄ Snoqualmie Falls</li>
+        <li><span>Dec 31</span>Issaquah ⇄ Seattle Center</li>
+        <li><span>Jan 1</span>Issaquah → Seattle → Houston</li>
+      </ol>
+    </section>
+
+    <section class="plan" id="plan" aria-labelledby="plan-title">
+      <div class="section-heading">
+        <p class="eyebrow">Day by day</p>
+        <h2 id="plan-title">The plan, with room to wander.</h2>
+        <p>Hard anchors are kept light in this public version. Flexible items can move with weather, energy, and whatever looks good for lunch.</p>
+      </div>
+
+      <div class="day-grid">
+        <article class="day-card">
+          <p class="day-date">Fri · Dec 25</p>
+          <h3>Arrive late, settle in</h3>
+          <p>Fly into Seattle in the evening and head to Issaquah. Christmas Day closures mean the sightseeing starts tomorrow.</p>
+          <ul class="tags"><li>Arrival</li><li>Easy night</li></ul>
+        </article>
+
+        <article class="day-card featured">
+          <p class="day-date">Sat · Dec 26</p>
+          <h3>Pike Place + Seattle Center</h3>
+          <p>Morning at <a href="https://www.google.com/maps/search/?api=1&amp;query=Pike+Place+Market+Seattle">Pike Place Market</a>, then Seattle Center for the <a href="https://www.google.com/maps/search/?api=1&amp;query=Space+Needle+Seattle">Space Needle</a>, <a href="https://www.google.com/maps/search/?api=1&amp;query=Chihuly+Garden+and+Glass+Seattle">Chihuly Garden and Glass</a>, and the last day of the Seattle Christmas Market.</p>
+          <ul class="tags"><li>City core</li><li>Kerry Park if clear</li></ul>
+        </article>
+
+        <article class="day-card featured">
+          <p class="day-date">Sun · Dec 27</p>
+          <h3>Drive north to Vancouver</h3>
+          <p>Cross the border, lunch around <a href="https://www.google.com/maps/search/?api=1&amp;query=Granville+Island+Public+Market+Vancouver">Granville Island</a>, wander Gastown, then finish after dark at <a href="https://www.google.com/maps/search/?api=1&amp;query=Capilano+Suspension+Bridge">Capilano Canyon Lights</a>.</p>
+          <ul class="tags"><li>Border day</li><li>Night lights</li></ul>
+        </article>
+
+        <article class="day-card">
+          <p class="day-date">Mon · Dec 28</p>
+          <h3>Vancouver, no long drive</h3>
+          <p>Stanley Park seawall in the morning, Canada Place and Coal Harbour after, with the Vancouver Aquarium or Vancouver Art Gallery as the rainy-day swap.</p>
+          <ul class="tags"><li>Seawall</li><li>Flexible afternoon</li></ul>
+        </article>
+
+        <article class="day-card featured">
+          <p class="day-date">Tue · Dec 29</p>
+          <h3>Scenic way back</h3>
+          <p>A Vancouver morning, then south to Fairhaven for lunch and Chuckanut Drive toward Burlington before returning to Issaquah. Boeing Future of Flight or Deception Pass can replace the scenic route, depending on weather and timing.</p>
+          <ul class="tags"><li>Fairhaven</li><li>Chuckanut Drive</li><li>Optional swaps</li></ul>
+        </article>
+
+        <article class="day-card">
+          <p class="day-date">Wed · Dec 30</p>
+          <h3>Snoqualmie Falls + neighborhoods</h3>
+          <p>Waterfall in daylight, then a flexible Seattle pass: Fremont Troll, Ballard Locks, MoPOP, or the Museum of Flight.</p>
+          <ul class="tags"><li>Waterfall</li><li>Rainy-day options</li></ul>
+        </article>
+
+        <article class="day-card featured">
+          <p class="day-date">Thu · Dec 31</p>
+          <h3>New Year’s at the Needle</h3>
+          <p>A loose daytime, then Seattle Center for the evening party, light shows, and midnight fireworks.</p>
+          <ul class="tags"><li>NYE</li><li>Seattle Center</li></ul>
+        </article>
+
+        <article class="day-card">
+          <p class="day-date">Fri · Jan 1</p>
+          <h3>Slow day, fly home late</h3>
+          <p>Sleep in, one last waterfront or viewpoint pass if the weather cooperates, then head to SeaTac for the late flight back to Houston.</p>
+          <ul class="tags"><li>Departure</li><li>Flexible</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="notes" id="notes" aria-labelledby="notes-title">
+      <div>
+        <p class="eyebrow">Notes</p>
+        <h2 id="notes-title">Winter rules for this route</h2>
+      </div>
+      <ul>
+        <li><strong>Daylight is the schedule.</strong> Outdoor views and scenic driving work best before about 4pm.</li>
+        <li><strong>Rain swaps are built in.</strong> Museums and markets carry the wet days; seawalls and viewpoints wait for breaks in the clouds.</li>
+        <li><strong>Dec 29 is a choice, not a stack.</strong> Chuckanut Drive, Boeing, and Deception Pass are alternatives — pick one and enjoy it properly.</li>
+        <li><strong>This is a draft.</strong> Places and timing may shift as the trip gets closer.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="../">← Back to chiehc.com</a></p>
+    <p>Seattle &amp; Vancouver · Dec 25, 2026–Jan 1, 2027</p>
+  </footer>
+</body>
+</html>
